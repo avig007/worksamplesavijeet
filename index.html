@@ -1,38 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Login | GF Grievance Portal</title>
-  <style>
-    body { font-family: Arial; text-align: center; background: #fff0f5; padding: 50px; }
-    input { padding: 10px; margin: 10px; width: 300px; }
-    button { padding: 10px 20px; background: #ff69b4; color: white; border: none; border-radius: 5px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avijeet Gupta Portfolio</title>
+<meta name="description" content="Avijeet Gupta: product and technology portfolio. PGDM, SPJIMR. Formerly Tiger Analytics; PwC US Advisory intern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  formal, executive: a partner's bio page at a strategy firm
+   IDEA   a printed firm profile: portrait, credentials column, ruled engagement summaries
+   PICTURE the portrait beside a ruled column of credentials
+   COLOUR white, ink #14161a, deep teal #0b5d63, rule grey; night #0d1416
+   TYPE   Libre Caslon Text + Inter
+   LAYOUT laptop: portrait | name and summary | credentials; phone: stacked in that order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e9eeef);--soft:light-dark(#555b63,#a3adb0);--rule:light-dark(#dcdfe2,#26343a);--tint:light-dark(#f3f6f6,#131d21);--teal:light-dark(#0b5d63,#5fb7bd)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.12;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:14px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between}
+.brand{font-family:"Libre Caslon Text",serif;font-size:19px;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:2px 22px;font-size:14px}
+.links a{text-decoration:none;color:var(--soft);padding:8px 0}
+.links a:hover,.links a:focus-visible{color:var(--teal)}
+.topbar{height:6px;background:var(--teal)}
+.hero{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start}
+.portrait{position:relative;width:220px;aspect-ratio:4/5;background:var(--tint);border:1px solid var(--rule);overflow:hidden;display:grid;place-items:center}
+.portrait span{font-family:"Libre Caslon Text",serif;font-size:56px;color:var(--teal)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(36px,4.4vw,50px)}
+.role{font-size:17px;color:var(--teal);font-weight:500;margin:12px 0 0}
+.summary{color:var(--soft);font-size:16.5px;margin:18px 0 0;max-width:62ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--ink)}
+.btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme=dark] .btn.p{color:#0d1416}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.p{color:#0d1416}}
+.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.cred{border-top:2px solid var(--ink)}
+.cred div{padding:13px 0;border-bottom:1px solid var(--rule)}
+.cred dt{font-size:13px;color:var(--soft)}
+.cred dd{margin:2px 0 0;font-weight:500}
+.cred dl{margin:0}
+.sec{border-top:1px solid var(--rule)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 56px;align-items:end}
+.head h2{font-size:clamp(28px,3.2vw,38px)}
+.head p{color:var(--soft);margin:0;max-width:62ch}
+.eng{margin-top:34px;border-top:2px solid var(--ink)}
+.e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 56px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.e h3{font-size:24px}
+.ctx{font-size:14px;color:var(--soft);margin:8px 0 0}
+.lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:500;font-size:15px;text-underline-offset:3px}
+.e dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px 24px}
+.e dt{font-size:14px;font-weight:600;padding-top:1px}
+.e dd{margin:0;color:var(--soft)}
+.tags{grid-column:2;font-size:13.5px;color:var(--soft);margin-top:4px}
+.tags b{color:var(--ink);font-weight:600}
+.proc{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;border-top:2px solid var(--teal)}
+.s{padding:20px 22px 4px 0}
+.s+.s{padding-left:22px;border-left:1px solid var(--rule)}
+.s b{font-family:"Libre Caslon Text",serif;font-size:20px;font-weight:400;display:block}
+.s p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.note{margin:26px 0 0;max-width:80ch;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;margin-top:36px}
+.two h3{font-size:21px}
+.two p{color:var(--soft);margin:8px 0 0}
+.chain{margin-top:12px;font-size:14px;font-weight:500;color:var(--teal)}
+table{width:100%;border-collapse:collapse;margin-top:34px;border-top:2px solid var(--ink)}
+th,td{text-align:left;padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:500}
+td:first-child{white-space:nowrap;color:var(--soft);width:11em}
+td b{font-family:"Libre Caslon Text",serif;font-weight:400;font-size:18px}
+.certs{columns:2;column-gap:56px;margin:18px 0 0;padding:0;list-style:none}
+.certs li{padding:10px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+footer{background:var(--teal);color:#fff}
+:root[data-theme=dark] footer{background:#0b4a4f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) footer{background:#0b4a4f}}
+footer h2{font-size:clamp(28px,3.4vw,40px)}
+footer p{color:#d5ecee;max-width:58ch;margin:12px 0 0}
+footer .btn{border-color:#fff;color:#fff}
+footer .btn.p{background:#fff;color:#0b5d63;border-color:#fff}
+.fine{font-size:13px;color:#cfe6e8;margin-top:30px}
+@media(max-width:980px){.hero{grid-template-columns:180px minmax(0,1fr)}.portrait{width:180px}.cred{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.s:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:720px){.head,.e,.two{grid-template-columns:minmax(0,1fr)}.tags{grid-column:1}.certs{columns:1}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.portrait{width:150px}.steps{grid-template-columns:minmax(0,1fr)}.s,.s+.s{padding-left:0;border-left:0;border-bottom:1px solid var(--rule)}.e dl{grid-template-columns:minmax(0,1fr);gap:2px}.e dd{margin-bottom:10px}table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:2px 0}td:first-child{width:auto}tr{padding:14px 0;border-bottom:1px solid var(--rule)}}
+</style>
 </head>
 <body>
-  <h1>💖 GF Grievance Portal Login</h1>
-  <p>Enter your credentials to complain like royalty</p>
+<div class="topbar"></div>
+<nav><div class="wrap"><a class="brand" href="#top">Avijeet Gupta</a><div class="links"><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></div></nav>
 
-  <input id="loginUser" placeholder="Username"><br>
-  <input id="loginPass" placeholder="Password" type="password"><br>
-  <button onclick="login()">Login</button>
+<header class="band" id="top"><div class="wrap hero">
+<div class="portrait"><span>AG</span><img src="photo.jpg" alt="Portrait of Avijeet Gupta" onerror="this.remove()"></div>
+<div>
+<h1>Avijeet Gupta</h1>
+<p class="role">Product and technology · PGDM candidate, SPJIMR</p>
+<p class="summary">I build digital products that move from user insight to a working release. Three years at Tiger Analytics building data and AI solutions, a summer at PwC US Advisory delivering an AI-enabled contracting dashboard, and a portfolio of self-built consumer products in live use.</p>
+<div class="btns"><a class="btn p" href="#work">View selected work</a><a class="btn" href="https://www.linkedin.com/in/avijeet-gupta-spjimr/">LinkedIn</a><a class="btn" href="https://github.com/avig007">GitHub</a></div>
+</div>
+<aside class="cred"><dl>
+<div><dt>Education</dt><dd>PGDM, Information Management, SPJIMR (2025–27)</dd></div>
+<div><dt>Undergraduate</dt><dd>B.Tech, IIT Indore (2022)</dd></div>
+<div><dt>Industry</dt><dd>Tiger Analytics, 2022–25 · Senior Software Engineer</dd></div>
+<div><dt>Internship</dt><dd>PwC US Advisory, Summer 2026</dd></div>
+<div><dt>Products shipped</dt><dd>CutTrack AI and OTT Finder, live</dd></div>
+</dl></aside>
+</div></header>
 
-  <p><a href="register.html">New here? Register</a></p>
-  <p id="error"></p>
+<section class="band sec" id="work"><div class="wrap">
+<div class="head"><h2>Selected work</h2><p>Each engagement below is summarised by the problem, the approach and my role. Consumer products are self-initiated, designed and built end to end.</p></div>
+<div class="eng">
 
-  <script>
-    function login() {
-      const u = document.getElementById('loginUser').value;
-      const p = document.getElementById('loginPass').value;
-      const ru = localStorage.getItem("gfUser");
-      const rp = localStorage.getItem("gfPass");
+<article class="e">
+<div><h3>Reinvest IT Contracting Dashboard</h3><p class="ctx">PwC US Advisory · Accelerated Solutions · 2026</p></div>
+<dl>
+<dt>Problem</dt><dd>During an IT carve-out, comparing vendor quotes was slow, manual and hard to audit.</dd>
+<dt>Approach</dt><dd>Designed and built a greenfield dashboard that uses an LLM to read vendor quotes and present them side by side for analysis, integrated with SharePoint.</dd>
+<dt>Role</dt><dd>Owned the tool from concept to end-review demonstration, alongside the IT migration carve-out engagement.</dd>
+<p class="tags"><b>Capabilities</b> · Product design, Python, LLM integration, SharePoint, HTML/CSS/JavaScript</p>
+</dl>
+</article>
 
-      if (u === ru && p === rp) {
-        window.location.href = "choose.html";
-      } else {
-        document.getElementById("error").innerText = "❌ Wrong credentials. Are you even my GF?";
-      }
-    }
-  </script>
+<article class="e">
+<div><h3>CutTrack AI</h3><p class="ctx">Consumer product · iPhone web app · Live</p><a class="lnk" href="https://cuttrack-ai-psi.vercel.app/">Visit CutTrack AI</a></div>
+<dl>
+<dt>Problem</dt><dd>Mainstream calorie trackers handle Indian home food poorly, making daily logging slow.</dd>
+<dt>Approach</dt><dd>A calorie and macro tracker built around Indian foods. AI interprets meals as typed, and each day's log is archived to Google Drive by year, month and day.</dd>
+<dt>Design</dt><dd>Installs to the home screen with no app store. AI providers fail over from OpenAI to Gemini to Groq, so logging is never interrupted.</dd>
+<p class="tags"><b>Capabilities</b> · Product design, LLM APIs, Google Drive API, Vercel</p>
+</dl>
+</article>
+
+<article class="e">
+<div><h3>OTT Finder</h3><p class="ctx">Consumer product · Web app · Live</p><a class="lnk" href="https://ottfinder.vercel.app">Visit OTT Finder</a></div>
+<dl>
+<dt>Problem</dt><dd>Indian viewers hold several streaming subscriptions and check each one to find a single title.</dd>
+<dt>Approach</dt><dd>One search shows which Indian platforms carry a movie or series, a clear state when it is unavailable in India, and IMDb and Rotten Tomatoes ratings.</dd>
+<dt>Design</dt><dd>The home page surfaces top-rated new releases, filterable by genre, actor, director and rating.</dd>
+<p class="tags"><b>Capabilities</b> · Search UX, information design, Vercel</p>
+</dl>
+</article>
+
+<article class="e">
+<div><h3>Swing</h3><p class="ctx">Personal product · iPhone and desktop · Private</p></div>
+<dl>
+<dt>Problem</dt><dd>Swing trading turns on three decisions: when to buy, how much, and when to exit.</dd>
+<dt>Approach</dt><dd>An NSE signal assistant with intraday scanning during market hours, position sizing, alerts and a paper-trading mode for testing.</dd>
+<dt>Design</dt><dd>One screen per decision, with clear buy and sell states and single-user access control.</dd>
+<p class="tags"><b>Capabilities</b> · Dashboard design, alerting, AI APIs</p>
+</dl>
+</article>
+</div>
+</div></section>
+
+<section class="band sec proc" id="approach"><div class="wrap">
+<div class="head"><h2>Approach: research before design</h2><p>Design Thinking course study of how AI customer-support chatbots resolve problems on food-delivery and quick-commerce apps. Group project; I contributed to interviews and synthesis.</p></div>
+<div class="steps">
+<div class="s"><b>Observe</b><p>AEIOU framework applied to the moment an order goes wrong.</p></div>
+<div class="s"><b>Interview</b><p>Five customer interviews, one developer of support systems, and a startup founder's perspective.</p></div>
+<div class="s"><b>Empathise</b><p>Empathy map of what users say, think, feel and do when a bot cannot help.</p></div>
+<div class="s"><b>Frame</b><p>Insights distilled into a point-of-view statement to direct design.</p></div>
+</div>
+<div class="two">
+<div><h3>Agentic interview-question pipeline</h3><p>A four-agent chain that drafts and quality-checks interview questions, benchmarked against a single-prompt baseline.</p><p class="chain">Extraction → Generation → Critique → Rubric</p></div>
+<div><h3>Supply-chain risk classification</h3><p>An LLM pipeline running Groq (Llama 3.1) and Google Gemini in parallel, with cost-per-record comparison to support model selection.</p><p class="chain">Records → Parallel models → Cost comparison</p></div>
+</div>
+</div></section>
+
+<section class="band sec" id="experience"><div class="wrap">
+<div class="head"><h2>Experience and education</h2><p>Career progression from engineering to management, with a consistent focus on data, AI and product.</p></div>
+<table>
+<thead><tr><th>Period</th><th>Organisation and role</th></tr></thead>
+<tbody>
+<tr><td>2025 – 2027</td><td><b>S.P. Jain Institute of Management and Research</b><br>PGDM (Business Management), Information Management</td></tr>
+<tr><td>Summer 2026</td><td><b>PwC US Advisory</b><br>Summer intern, IT carve-out engagement and AI vendor-quote dashboard</td></tr>
+<tr><td>2022 – 2025</td><td><b>Tiger Analytics</b><br>Analyst to Senior Software Engineer, two fast-track promotions</td></tr>
+<tr><td>2018 – 2022</td><td><b>Indian Institute of Technology Indore</b><br>B.Tech, Metallurgy and Materials Science · Academic Secretary</td></tr>
+</tbody>
+</table>
+<h3 style="font-size:21px;margin-top:40px">Certifications</h3>
+<ul class="certs">
+<li>Databricks Certified Data Engineer Associate</li>
+<li>Databricks Generative AI Fundamentals</li>
+<li>Microsoft Azure AI Fundamentals (AI-900)</li>
+<li>Neo4j Certified Professional</li>
+<li>Neo4j Graph Data Science</li>
+</ul>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<h2>Contact</h2>
+<p>Open to product and technology roles where user research, design and delivery sit close together.</p>
+<div class="btns"><a class="btn p" href="https://www.linkedin.com/in/avijeet-gupta-spjimr/">Connect on LinkedIn</a><a class="btn" href="https://github.com/avig007">GitHub</a></div>
+<p class="fine">linkedin.com/in/avijeet-gupta-spjimr · github.com/avig007</p>
+</div></footer>
 </body>
 </html>
